@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Set up Folio MCP for a Cloud or Windows LaTeX project, choose Review or Direct edits, and let an AI agent typeset your work.">
-<title>Connect an AI agent to Folio</title>
+<meta name="description" content="Set up Verset MCP for a Cloud or Windows LaTeX project, choose Review or Direct edits, and let an AI agent typeset your work.">
+<title>Connect an AI agent to Verset</title>
 <meta name="theme-color" content="#203d3a">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/folio-base.css">
@@ -29,30 +29,30 @@ main.guide{max-width:900px;padding-block:clamp(32px,7vw,80px)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="header"><div class="wrap">
- <a class="brand" href="./" aria-label="Folio home"><img src="assets/img/folio-icon.png" alt="" width="34" height="34"><span>Folio</span></a>
+ <a class="brand" href="./" aria-label="Verset home"><img src="assets/img/folio-icon.png" alt="" width="34" height="34"><span>Verset</span></a>
  <button class="theme-btn" id="theme" type="button" aria-label="Switch between light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main">
-<header class="guide-intro"><h1>Connect an AI agent to Folio</h1><p>Folio uses the Model Context Protocol (MCP) to let an AI agent read LaTeX and bibliography files, propose or save edits, and use compiler diagnostics to fix errors.</p><nav class="guide-links" aria-label="MCP setup"><a class="btn btn-secondary btn-sm" href="#cloud">Folio Cloud</a><a class="btn btn-secondary btn-sm" href="#desktop">Local projects on Windows</a></nav></header>
-<section aria-labelledby="cloud"><h2 id="cloud">Folio Cloud</h2><ol>
-<li><h3>Add Folio Cloud to your AI client</h3><p>Add the address below as a remote MCP server. You can also copy it from <strong>More project actions (…) &rarr; AI connections &rarr; Copy MCP URL</strong> in an open Cloud project.</p><code class="endpoint">https://folio-workspace.eugene-folio.workers.dev/mcp</code></li>
-<li><h3>Sign in and choose a project</h3><p>Sign in to Folio, pick one LaTeX project, and select <strong>Review edits</strong> or <strong>Direct edits</strong>. To switch projects, reconnect from your client and select the new project. The same server URL works for every project.</p></li>
-<li><h3>Ask for a change</h3><p class="prompt">Using Folio MCP, fix the compile errors in this paper and tell me what changed.</p><p>Keep that project open in Folio Cloud while the agent typesets. Open <strong>AI connections</strong> to review proposals or disconnect the agent.</p></li></ol></section>
+<header class="guide-intro"><h1>Connect an AI agent to Verset</h1><p>Verset uses the Model Context Protocol (MCP) to let an AI agent read LaTeX and bibliography files, propose or save edits, and use compiler diagnostics to fix errors.</p><nav class="guide-links" aria-label="MCP setup"><a class="btn btn-secondary btn-sm" href="#cloud">Verset Cloud</a><a class="btn btn-secondary btn-sm" href="#desktop">Local projects on Windows</a></nav></header>
+<section aria-labelledby="cloud"><h2 id="cloud">Verset Cloud</h2><ol>
+<li><h3>Add Verset Cloud to your AI client</h3><p>Add the address below as a remote MCP server. You can also copy it from <strong>More project actions (…) &rarr; AI connections &rarr; Copy MCP URL</strong> in an open Cloud project.</p><code class="endpoint">https://folio-workspace.eugene-folio.workers.dev/mcp</code></li>
+<li><h3>Sign in and choose a project</h3><p>Sign in to Verset, pick one LaTeX project, and select <strong>Review edits</strong> or <strong>Direct edits</strong>. To switch projects, reconnect from your client and select the new project. The same server URL works for every project.</p></li>
+<li><h3>Ask for a change</h3><p class="prompt">Using Verset MCP, fix the compile errors in this paper and tell me what changed.</p><p>Keep that project open in Verset Cloud while the agent typesets. Open <strong>AI connections</strong> to review proposals or disconnect the agent.</p></li></ol></section>
 <section class="notes" aria-labelledby="modes"><h2 id="modes">What each editing mode can do</h2>
 <p><strong>Review edits (default).</strong> The agent can test proposed changes in a private build. Open <strong>AI connections &rarr; Proposed edits</strong> to approve or reject the changes. Typeset after approval to update the saved PDF.</p>
 <p><strong>Direct edits.</strong> The agent can save edits immediately and save a successful build as the project PDF.</p>
 </section>
-<section class="notes" aria-labelledby="desktop"><h2 id="desktop">Folio for Windows</h2><ol>
+<section class="notes" aria-labelledby="desktop"><h2 id="desktop">Verset for Windows</h2><ol>
 <li><h3>Allow project access</h3><p>Open a local LaTeX project. Choose <strong>More project actions (…) &rarr; AI connections</strong>, select an editing mode, then choose <strong>Allow access</strong>.</p></li>
-<li><h3>Add Folio to your client</h3><p>Choose <strong>Copy MCP configuration</strong> and add the Folio entry to your client's local MCP settings. Keep the copied configuration private.</p></li>
-<li><h3>Keep Folio open</h3><p>Ask the agent to use Folio MCP. The local connection ends when Folio closes and expires after eight hours.</p></li>
+<li><h3>Add Verset to your client</h3><p>Choose <strong>Copy MCP configuration</strong> and add the Verset entry to your client's local MCP settings. Keep the copied configuration private.</p></li>
+<li><h3>Keep Verset open</h3><p>Ask the agent to use Verset MCP. The local connection ends when Verset closes and expires after eight hours.</p></li>
 </ol></section>
 <section class="notes"><h2>Choose a client</h2>
 <p><a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">Claude Desktop</a> and <a href="https://antigravity.google/docs/build-mcp-servers/">Antigravity</a> support local MCP. Open-source models work through an MCP-capable host that supports tool calling. Use the Cloud URL in clients that support remote MCP with OAuth.</p>
 <h2>Access and privacy</h2>
 <p>Each connection grants access to one project. Cloud grants expire after eight hours. Use <strong>Disconnect</strong> in <strong>AI connections</strong> to revoke access sooner.</p>
 <p>External AI clients and their model providers may receive source text they read through MCP. Alder runs locally as a separate feature.</p>
-<p><a href="./#download">Get Folio for Windows</a></p></section>
+<p><a href="./#download">Get Verset for Windows</a></p></section>
 </main>
 <script src="assets/site.js?v=6" defer></script>
 </body>
