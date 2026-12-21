@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect an AI agent to Folio</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f9f4;--ink:#22352a;--line:#dce6da;--panel:#fff;--accent:#2d694b}
+@media(prefers-color-scheme:dark){:root{--paper:#19221d;--ink:#e5eee7;--line:#35443a;--panel:#222e26;--accent:#a7dbb8}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main,nav{width:min(calc(100% - 36px),900px);margin:auto}nav{padding-top:20px}a{color:var(--accent)}
+header{padding:35px 0 23px}h1,h2{font-family:Georgia,serif;line-height:1.17}h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 14px}h2{font-size:1.4rem;margin:0 0 8px}
+ol{list-style:decimal;margin:0;padding-left:2.6rem;border-block:1px solid var(--line);background:var(--panel)}
+li{padding:18px 18px 18px 10px}li+li{border-top:1px solid var(--line)}li::marker{font-weight:700;color:var(--accent)}
+p{margin:0 0 12px}.prompt{margin:8px 0 0;padding:10px 13px;border-left:3px solid var(--accent);background:var(--paper)}
+.notes{padding:26px 0 34px}.notes p{max-width:74ch}
+</style>
+</head>
+<body>
+<nav><a href="./">Folio</a></nav>
+<main>
+<header><h1>Connect an AI agent to Folio</h1><p>Give an MCP client access to one Windows desktop project so it can edit source, typeset, and fix compiler errors.</p></header>
+<ol>
+<li><h2>Allow project access</h2><p>Open a local LaTeX project in Folio. Choose <strong>More project actions &rarr; AI connections</strong>. Select <strong>Review edits</strong> to approve proposed changes yourself or <strong>Direct edits</strong> to let the agent save and publish the PDF. Select <strong>Allow access</strong>.</p></li>
+<li><h2>Add Folio to your client</h2><p>Choose <strong>Copy MCP configuration</strong> and add the Folio entry to your client's MCP settings. Keep Folio open. The copied configuration is private and expires after eight hours.</p></li>
+<li><h2>Ask for a change</h2><p class="prompt">Using Folio MCP, fix the compile errors in this paper and tell me what changed.</p><p>In Review mode, open <strong>Proposed edits</strong> in Folio to approve or reject each file.</p></li>
+</ol>
+<section class="notes"><h2>Choose a client</h2>
+<p><a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">Claude Desktop</a> and <a href="https://antigravity.google/docs/build-mcp-servers/">Antigravity</a> support local MCP. Open-source models work through an MCP-capable host that supports tool calling. ChatGPT custom apps can use <a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels">Secure MCP Tunnel</a> in a supported workspace.</p>
+<p>The client and its model provider may receive project text. Use <strong>Disconnect</strong> in Folio to revoke access. This setup uses the Windows app and authorizes a local connection inside Folio.</p>
+<p><a href="./#download">Get Folio for Windows</a></p></section>
+</main>
+</body>
+</html>
