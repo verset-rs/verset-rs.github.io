@@ -19,15 +19,19 @@ p{margin:0 0 12px}.prompt{margin:8px 0 0;padding:10px 13px;border-left:3px solid
 <body>
 <nav><a href="./">Folio</a></nav>
 <main>
-<header><h1>Connect an AI agent to Folio</h1><p>Give an MCP client access to one Windows desktop project so it can edit source, typeset, and fix compiler errors.</p></header>
-<ol>
+<header><h1>Connect an AI agent to Folio</h1><p>Connect an MCP-capable client to a Folio project so it can edit source, typeset, and fix compiler errors.</p></header>
+<section aria-labelledby="cloud"><h2 id="cloud">Folio Cloud</h2><ol>
+<li><h2>Add the Cloud MCP URL</h2><p>Paste <code>https://folio-workspace.eugene-folio.workers.dev/mcp</code> as a remote MCP server in your agent.</p></li>
+<li><h2>Sign in and allow access</h2><p>Sign in to Folio and choose one LaTeX project. Choose Review edits to approve changes, or Direct edits to let the agent save source and update the PDF.</p></li>
+<li><h2>Ask for a change</h2><p class="prompt">Using Folio MCP, fix the compile errors in this paper and rebuild the PDF.</p><p>Keep the project open in a Folio Cloud tab while the agent typesets. Manage access and proposals in <strong>More project actions &rarr; AI connections</strong>.</p></li></ol></section>
+<section class="notes" aria-labelledby="desktop"><h2 id="desktop">Folio for Windows</h2><ol>
 <li><h2>Allow project access</h2><p>Open a local LaTeX project in Folio. Choose <strong>More project actions &rarr; AI connections</strong>. Select <strong>Review edits</strong> to approve proposed changes yourself or <strong>Direct edits</strong> to let the agent save and publish the PDF. Select <strong>Allow access</strong>.</p></li>
 <li><h2>Add Folio to your client</h2><p>Choose <strong>Copy MCP configuration</strong> and add the Folio entry to your client's MCP settings. Keep Folio open. The copied configuration is private and expires after eight hours.</p></li>
 <li><h2>Ask for a change</h2><p class="prompt">Using Folio MCP, fix the compile errors in this paper and tell me what changed.</p><p>In Review mode, open <strong>Proposed edits</strong> in Folio to approve or reject each file.</p></li>
-</ol>
+</ol></section>
 <section class="notes"><h2>Choose a client</h2>
-<p><a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">Claude Desktop</a> and <a href="https://antigravity.google/docs/build-mcp-servers/">Antigravity</a> support local MCP. Open-source models work through an MCP-capable host that supports tool calling. ChatGPT custom apps can use <a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels">Secure MCP Tunnel</a> in a supported workspace.</p>
-<p>The client and its model provider may receive project text. Use <strong>Disconnect</strong> in Folio to revoke access. This setup uses the Windows app and authorizes a local connection inside Folio.</p>
+<p><a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">Claude Desktop</a> and <a href="https://antigravity.google/docs/build-mcp-servers/">Antigravity</a> support local MCP. Open-source models work through an MCP-capable host that supports tool calling. Use the Cloud URL in clients that support remote MCP with OAuth. ChatGPT custom apps are subject to workspace permissions.</p>
+<p>The client and its model provider may receive project text. Use <strong>Disconnect</strong> in Folio to revoke access. Cloud connections apply to one project and expire after eight hours.</p>
 <p><a href="./#download">Get Folio for Windows</a></p></section>
 </main>
 </body>
