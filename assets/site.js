@@ -11,7 +11,7 @@
   // Keep historical installer downloads after old releases become private drafts.
   const ARCHIVED_RELEASES = new Set([493284809,493178677,493146949,492539153,491949172,491885609,491762974,491701490,490766760,490557310,486865540,476136757,470907893,470574327,470555899,468776427,468329320,468252522,467451015,467113594,467074618,466648309,466542801,461845650,455317918,454603986,494157063,494201695,494340764,495519985,496542281,496585851,497692725,498015022,498066448,498114209,503001114,503116952,503360031,504334547]);
   const ARCHIVED_INSTALLER_DOWNLOADS = 94;
-  const CACHE_KEY = 'verset-releases-v34';
+  const CACHE_KEY = 'verset-releases-v35';
   const CACHE_MS = 60 * 1000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
@@ -245,6 +245,32 @@
       visible = e.isIntersecting && e.intersectionRatio >= 0.45;
       syncTabs();
     }), {threshold: 0.45}).observe(stage);
+  }
+
+  // Themes: the section, picture and caption follow the chosen look.
+  const looks = document.querySelector('.looks');
+  if (looks) {
+    const image = document.getElementById('look-image'), note = document.getElementById('look-caption');
+    const chosen = {look: 'hive', mode: 'light'};
+    let request = 0;
+    const show = async () => {
+      const button = looks.querySelector(`[data-look="${chosen.look}"]`), name = button.textContent.trim();
+      looks.querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      looks.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === chosen.mode)));
+      const mine = ++request, next = new Image(); next.src = `assets/img/themes/${chosen.look}-${chosen.mode}.webp`;
+      const [bg, ink] = button.dataset[chosen.mode].split(',');
+      try { await next.decode(); } catch { return; }
+      if (mine !== request) return;
+      looks.style.setProperty('--look-bg', bg); looks.style.setProperty('--look-ink', ink);
+      image.src = next.src; image.alt = `The Verset library in ${name}, ${chosen.mode}`; note.textContent = button.dataset.detail;
+      if (!reduced && image.animate) image.animate([{opacity: .25}, {opacity: 1}], {duration: 320, easing: 'ease-out'});
+    };
+    looks.addEventListener('click', e => {
+      const b = e.target.closest('[data-look],[data-mode]'); if (!b) return;
+      if (b.dataset.look) chosen.look = b.dataset.look; else chosen.mode = b.dataset.mode;
+      show();
+    });
+    if (root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)) { chosen.mode = 'dark'; show(); }
   }
 
   const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
