@@ -11,7 +11,7 @@
   // Keep historical installer downloads after old releases become private drafts.
   const ARCHIVED_RELEASES = new Set([493284809,493178677,493146949,492539153,491949172,491885609,491762974,491701490,490766760,490557310,486865540,476136757,470907893,470574327,470555899,468776427,468329320,468252522,467451015,467113594,467074618,466648309,466542801,461845650,455317918,454603986,494157063,494201695,494340764,495519985,496542281,496585851,497692725,498015022,498066448,498114209,503001114,503116952,503360031,504334547]);
   const ARCHIVED_INSTALLER_DOWNLOADS = 94;
-  const CACHE_KEY = 'verset-releases-v35';
+  const CACHE_KEY = 'verset-releases-v36';
   const CACHE_MS = 60 * 1000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
@@ -220,6 +220,12 @@
       }), {threshold: [0, 0.5]}).observe(video);
     }
   }
+
+  // PDF editor: each job swaps the screen beside it.
+  document.querySelectorAll('[data-pdf]').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('[data-pdf]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    document.querySelectorAll('[data-pdf-shot]').forEach(img => img.classList.toggle('active', img.dataset.pdfShot === button.dataset.pdf));
+  }));
 
   // Editors: step through the tabs while the section is on screen, until the visitor takes over.
   const stage = document.querySelector('.editor-stage');

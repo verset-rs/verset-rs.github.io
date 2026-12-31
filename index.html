@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verset.RS — Everything a research paper needs, in one project.</title>
-<meta name="description" content="Verset Research Studio brings everything a research paper needs into one project: LaTeX with live pages, a document writer, slides, sheets and diagrams, and an assistant that runs on your own computer.">
+<meta name="description" content="Verset Research Studio brings everything a research paper needs into one project: LaTeX with live pages, a document writer, slides, sheets, diagrams and a PDF editor, and an assistant that runs on your own computer.">
 <meta name="theme-color" content="#203d3a">
 <meta property="og:title" content="Verset Research Studio">
-<meta property="og:description" content="Everything a research paper needs, in one project. LaTeX, live pages, documents, slides, spreadsheets, diagrams, and Alder.">
+<meta property="og:description" content="Everything a research paper needs, in one project. LaTeX, live pages, documents, slides, spreadsheets, diagrams, a PDF editor, and Alder.">
 <link rel="canonical" href="https://verset-rs.github.io/">
 <meta property="og:url" content="https://verset-rs.github.io/">
 <meta property="og:image" content="https://verset-rs.github.io/assets/img/social.jpg">
@@ -59,8 +59,8 @@ section{position:relative}
 .editor-copy ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15.5px}
 .editor-copy li{display:flex;gap:10px}.editor-copy li svg{flex-shrink:0;margin-top:4px;color:var(--green)}
 .panel{display:none}.panel.active{display:block;animation:fadeUp .5s var(--ease) both}
-.shots{position:relative;aspect-ratio:1600/988}
-.shots img{position:absolute;left:0;top:28px;width:100%;opacity:0;transform:scale(1.03);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.shots{position:relative;aspect-ratio:1600/960}
+.shots img{position:absolute;left:0;top:0;width:100%;opacity:0;transform:scale(1.03);transition:opacity .6s var(--ease),transform .8s var(--ease)}
 .shots img.active{opacity:1;transform:none}
 
 /* Split blocks */
@@ -208,7 +208,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
  .film-play{width:72px;height:72px;margin:-36px 0 0 -36px}
  .marquee li{font-size:14px;padding:10px 16px}
  .download-card{padding:32px 22px}
- .tabs{width:100%}.tab{flex:1;padding:10px 12px}
+ .tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:10px 12px}#alder{overflow-x:clip}.section-head h2{text-wrap:balance}
  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 12px 32px rgba(var(--shadow),.2);font-size:14px;transform:translateY(140%);transition:transform .4s var(--ease)}
  .mobile-bar.show{transform:none}
  body{padding-bottom:84px}
@@ -221,6 +221,16 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
 .feature-flip>:first-child{order:2}.feature-flip{grid-template-columns:6fr 5fr}
 .feature h2{font-size:clamp(32px,3.2vw,42px);line-height:1.12}.feature .lede{margin-top:14px;font-size:18px;color:var(--body)}.feature .note{margin-top:12px;font-size:16px;color:var(--muted)}
 .mcp-top{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center}.mcp-top .section-head h2{font-size:clamp(30px,3vw,40px)}.mcp-top .btn{margin-top:22px}.cta h2,.download-card h2,.band h2,.split h2{line-height:1.14}
+/* PDF editor: each job shows its own screen */
+.pdf{padding-top:24px}
+.pdf-stage{margin-top:40px;display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:center}
+.pdf-jobs{display:grid;gap:6px}
+.pdf-job{display:grid;gap:4px;width:100%;padding:16px 18px;border:0;border-radius:12px;background:transparent;color:var(--body);font:400 16px/1.5 var(--sans);text-align:left;cursor:pointer;transition:background-color .25s}
+.pdf-job b{color:var(--ink);font:600 21px/1.25 var(--serif)}
+.pdf-job:hover{background:color-mix(in srgb,var(--tint) 55%,transparent)}
+.pdf-job[aria-pressed=true]{background:var(--tint)}
+.pdf-more{margin-top:28px;color:var(--muted);font-size:17px}
+@media (max-width:900px){.pdf-stage{grid-template-columns:minmax(0,1fr);gap:20px}.pdf-stage .window{order:-1}}
 /* Themes: the section takes on the look you choose */
 .looks{padding:88px 0 0;background:var(--look-bg);color:var(--look-ink);transition:background-color .45s var(--ease),color .45s var(--ease);overflow:hidden}
 .looks-head{max-width:760px}.looks h2{color:inherit;font-size:clamp(36px,4.4vw,58px);line-height:1.06}.looks-head p{margin-top:14px;font-size:19px}
@@ -247,7 +257,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
 <header class="site-header" id="header">
  <div class="wrap">
   <a class="brand" href="#top" aria-label="Verset Research Studio home"><img src="assets/img/folio-icon.png" alt="" width="34" height="34"><span>Verset.RS</span></a>
-  <nav class="nav" aria-label="Main"><a href="#editors">Editors</a><a href="#themes">Themes</a><a href="#fix">Fix and export</a><a href="#mcp">AI agents</a><a href="docs.html">Docs</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#editors">Editors</a><a href="#pdf">PDF</a><a href="#themes">Themes</a><a href="#fix">Fix and export</a><a href="#mcp">AI agents</a><a href="docs.html">Docs</a></nav>
   <button class="theme-btn" id="theme" type="button" aria-label="Switch between light and dark theme">
    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>
   </button>
@@ -260,7 +270,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
   <div class="wrap">
    <div>
     <h1 id="hero-title" class="in2">Everything a research paper needs, in one project.</h1>
-    <p class="lede in3">Write in LaTeX or like a word processor, build the slides, tables and figures beside it, and let an assistant on your own computer help. Choose a look you enjoy working in.</p>
+    <p class="lede in3">Write in LaTeX or like a word processor, build the slides, tables and figures beside it, edit and sign PDFs, and let an assistant on your own computer help. Choose a look you enjoy working in.</p>
     <div class="actions in4">
      <a class="btn btn-primary" data-download href="https://github.com/EugeneDenteh/verset-rs-updates/releases/download/v1.17.26/FolioUpdateSetup-1.17.26-x64.exe">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download for Windows</a>
@@ -305,8 +315,8 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
  <section class="section" id="editors" aria-labelledby="editors-title">
   <div class="wrap">
    <div class="section-head center reveal">
-    <h2 id="editors-title">Five editors. One project.</h2>
-    <p>Your paper, notes, defense slides, results table and figures sit side by side and share the same files.</p>
+    <h2 id="editors-title">Six editors. One project.</h2>
+    <p>Your paper, notes, defense slides, results table, figures and PDFs sit side by side and share the same files.</p>
    </div>
    <div class="tabs reveal" role="tablist" aria-label="Editors">
     <span class="tab-ink" aria-hidden="true"></span>
@@ -315,6 +325,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
     <button class="tab" role="tab" id="tab-deck" aria-controls="panel-deck" aria-selected="false" tabindex="-1">Deck</button>
     <button class="tab" role="tab" id="tab-grid" aria-controls="panel-grid" aria-selected="false" tabindex="-1">Grid</button>
     <button class="tab" role="tab" id="tab-canvas" aria-controls="panel-canvas" aria-selected="false" tabindex="-1">Canvas</button>
+    <button class="tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1">PDF</button>
    </div>
    <div class="editor-stage reveal">
     <div class="editor-copy">
@@ -338,6 +349,10 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
       <h3>Canvas for figures</h3><p>Draw method diagrams and figures for your paper.</p>
       <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Shapes, lines, text and images</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Align and arrange with layers</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Export to PNG or PDF</li></ul>
      </div>
+     <div class="panel" role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" tabindex="0" hidden>
+      <h3>PDF for reading and review</h3><p>Mark up a co-author’s draft or answer a reviewer’s copy.</p>
+      <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Highlight, draw, and add notes and stamps</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Every comment listed beside the page</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Edit, sign and convert in the same place</li></ul>
+     </div>
     </div>
     <div class="window">
      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -347,9 +362,37 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
       <img data-shot="deck" src="assets/img/slides.webp" width="1600" height="960" alt="The Deck slide editor with a title slide" loading="lazy">
       <img data-shot="grid" src="assets/img/sheet.webp" width="1600" height="960" alt="The Grid spreadsheet with a results table" loading="lazy">
       <img data-shot="canvas" src="assets/img/canvas.webp" width="1600" height="960" alt="The Canvas editor with a model architecture diagram" loading="lazy">
+      <img data-shot="pdf" src="assets/img/pdf-comment.webp" width="1600" height="960" alt="A paper open in the PDF editor, with a highlighted sentence and two comments" loading="lazy">
      </div>
     </div>
    </div>
+  </div>
+ </section>
+
+ <section class="section pdf" id="pdf" aria-labelledby="pdf-title">
+  <div class="wrap">
+   <div class="section-head reveal">
+    <h2 id="pdf-title">A full PDF editor, built in</h2>
+    <p>Open any PDF, change what it says, sign it and send it on. The work happens on your device, with no converter website in between.</p>
+   </div>
+   <div class="pdf-stage">
+    <div class="pdf-jobs" role="group" aria-label="What the PDF editor can do">
+     <button type="button" class="pdf-job" data-pdf="edit" aria-pressed="true"><b>Edit the text</b><span>Click a line and retype it. Add pictures, links, page numbers or a watermark.</span></button>
+     <button type="button" class="pdf-job" data-pdf="pages" aria-pressed="false"><b>Organize the pages</b><span>Reorder, rotate, crop, merge and split. Pull out only the pages you need.</span></button>
+     <button type="button" class="pdf-job" data-pdf="sign" aria-pressed="false"><b>Sign and protect</b><span>Draw, type or upload your signature. Add a password, or redact text for good.</span></button>
+     <button type="button" class="pdf-job" data-pdf="convert" aria-pressed="false"><b>Convert</b><span>Turn a PDF into Word, Excel, PowerPoint, pictures or text, or turn those into a PDF.</span></button>
+    </div>
+    <div class="window">
+     <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+     <div class="shots">
+      <img class="active" data-pdf-shot="edit" src="assets/img/pdf-edit.webp" width="1600" height="960" alt="The PDF editor with the date on a paper being retyped" loading="lazy">
+      <img data-pdf-shot="pages" src="assets/img/pdf-pages.webp" width="1600" height="960" alt="Page thumbnails with two pages selected and the page tools above" loading="lazy">
+      <img data-pdf-shot="sign" src="assets/img/pdf-sign.webp" width="1600" height="960" alt="A signature placed on an approval page" loading="lazy">
+      <img data-pdf-shot="convert" src="assets/img/pdf-convert.webp" width="1600" height="960" alt="The PDF tools page showing the choices for converting from PDF" loading="lazy">
+     </div>
+    </div>
+   </div>
+   <p class="pdf-more">It also fills and builds forms, makes scans searchable, shrinks large files and reads pages aloud.</p>
   </div>
  </section>
 
@@ -463,7 +506,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
    <dl class="stats">
     <div class="stat reveal"><dt>Journal and conference templates and styles</dt><dd><span data-countup="212">212</span></dd></div>
     <div class="stat reveal" data-delay="1"><dt>Templates with files available in Verset</dt><dd><span data-countup="151">151</span></dd></div>
-    <div class="stat reveal" data-delay="2"><dt>Editors in every project</dt><dd><span data-countup="5">5</span></dd></div>
+    <div class="stat reveal" data-delay="2"><dt>Editors in every project</dt><dd><span data-countup="6">6</span></dd></div>
     <div class="stat reveal" data-delay="3"><dt>Cost</dt><dd>Free</dd></div>
    </dl>
   </div>
@@ -509,6 +552,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
    <details><summary>Where do my files live?<span aria-hidden="true">+</span></summary><div class="answer"><p>A project lives either on this computer or in Verset.RS Cloud, and the Library shows which. You can download any project as a ZIP at any time.</p></div></details>
    <details><summary>Does Alder send my work anywhere?<span aria-hidden="true">+</span></summary><div class="answer"><p>No. Verset downloads Alder’s model when needed, then runs it on your computer. Your drafts are not sent to an outside AI service.</p></div></details>
    <details><summary>Can I bring my existing LaTeX projects?<span aria-hidden="true">+</span></summary><div class="answer"><p>Yes. Choose Import in the Library and pick a project ZIP from another LaTeX editor. Verset keeps your files, folders and bibliography.</p></div></details>
+   <details><summary>Can I edit a PDF that was not made in Verset?<span aria-hidden="true">+</span></summary><div class="answer"><p>Yes. Choose PDF tools in the Library and open any PDF up to 40 MB. For a scan, run OCR first to make its English text searchable. A PDF locked by its author keeps those limits.</p></div></details>
    <details><summary>Will my paper look the same in Word?<span aria-hidden="true">+</span></summary><div class="answer"><p>Close, and fully editable. Fonts, sizes, columns, tables, equation numbers, references and figures carry over. Word breaks lines and pages its own way, so page numbers can shift, and wide figures may move slightly.</p></div></details>
   </div>
  </section>
@@ -534,7 +578,7 @@ footer .brand span{font-size:20px}footer .brand img{width:28px;height:28px}foote
  <a class="btn btn-primary btn-sm" data-download href="https://github.com/EugeneDenteh/verset-rs-updates/releases/download/v1.17.26/FolioUpdateSetup-1.17.26-x64.exe">Download</a>
 </div>
 
-<script src="assets/site.js?v=35" defer></script>
+<script src="assets/site.js?v=36" defer></script>
 <script type="module">import {mountScene} from './assets/scenes.js';document.querySelectorAll('[data-scene]').forEach(host=>mountScene(host,host.dataset.scene));</script>
 </body>
 </html>
